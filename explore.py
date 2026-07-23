@@ -8,4 +8,20 @@ df['winner'] = df.apply(
     axis=1
 )
 
-print(df['winner'].value_counts().head(10))
+home_matches = df[df['neutral'] == False]
+
+home_team_wins = (home_matches['winner'] == home_matches['home_team']).sum()
+
+home_win_percent = (home_team_wins / len(home_matches)) * 100
+
+
+tournament_matches = home_matches[home_matches['tournament'] != 'Friendly']
+tournament_home_wins = (tournament_matches['winner'] == tournament_matches['home_team']).sum()
+tournament_home_win_percent = (tournament_home_wins / len(tournament_matches)) * 100
+print("Home win % (non-friendly):", tournament_home_win_percent)
+
+friendly_matches = home_matches[home_matches['tournament'] == 'Friendly']
+friendly_home_wins = (friendly_matches['winner'] == friendly_matches['home_team']).sum()
+friendly_home_win_percent = (friendly_home_wins / len(friendly_matches)) * 100
+print("Home win % (friendly):", friendly_home_win_percent)
+

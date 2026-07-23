@@ -20,3 +20,13 @@ draw = (df['home_score'] == df['away_score']).sum()
 print(home_wins)
 print(away_wins)
 print(draw)
+
+
+
+df['winner'] = df.apply(
+    lambda row: row['home_team'] if row['home_score'] > row['away_score']
+    else (row['away_team'] if row['away_score'] > row['home_score'] else 'Draw'),
+    axis=1
+)
+
+print(df['winner'].value_counts().head(10))
