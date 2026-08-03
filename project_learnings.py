@@ -48,3 +48,16 @@ friendly_home_wins = (friendly_matches['winner'] == friendly_matches['home_team'
 friendly_home_win_percent = (friendly_home_wins / len(friendly_matches)) * 100
 print("Home win % (friendly):", friendly_home_win_percent)
 
+plt.bar(categories, percentages)
+plt.ylabel('Home Win %')
+plt.title('Home Win Percentage by Match Type')
+plt.axhline(50, color='gray', linestyle='--')  # reference line at 50%
+plt.savefig('home_win_percentage.png')
+plt.show()
+
+print(df.groupby('home_team')['home_score'].sum().sort_values(ascending=False))
+print(df.groupby('home_team')['home_score'].mean().sort_values(ascending=False).head(10))
+
+print(df[df['home_team'] == 'FS Micronesia'].shape[0])
+
+print(filtered.groupby('home_team')['home_score'].mean().sort_values(ascending=False).head(10))
